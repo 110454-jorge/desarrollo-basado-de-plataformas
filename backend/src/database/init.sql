@@ -1,0 +1,24 @@
+CREATE DATABASE IF NOT EXISTS mi_api_db;
+USE mi_api_db;
+
+CREATE TABLE IF NOT EXISTS productos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(150) NOT NULL,
+  marca VARCHAR(100) DEFAULT '',
+  sabor VARCHAR(100) DEFAULT '',
+  nivel_nicotina VARCHAR(20) DEFAULT '',
+  tipo ENUM('desechable','recargable','pod','mod') DEFAULT 'desechable',
+  precio DECIMAL(10, 2) NOT NULL,
+  stock INT DEFAULT 0,
+  imagen_url VARCHAR(500) DEFAULT '',
+  descripcion TEXT,
+  creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS usuarios (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  email VARCHAR(150) UNIQUE NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
